@@ -79,12 +79,29 @@ Compared with the in-game board for the rotation ending 2026-11-13 15:08 local:
   a Steel Path vs Normal mix-up. The feed has only one list per hub.
 - Holdfasts and Hex bonuses were not checked yet.
 
+### Re-checked 2026-12-06: still wrong for Cavia
+
+Rotation ending 2026-12-06 08:04 local, compared against in-game screenshots
+(timer 2h 18m left, so the same rotation). Nodes, mission types, standing and
+levels all matched; bonuses for tiers 3-5 did not:
+
+| Tier | Node | Feed says (challenge id) | Game says (matching challenge id) |
+|---|---|---|---|
+| 1 | Nex (Exterminate) | Wrecking Crew (`EntratiLabDestroyDecorationChallenge`) | same ✓ |
+| 2 | Munio (Mirror Defense) | See No Evil, 1 defense (`EntratiLabDefenseActivatePillarEasyChallenge`) | same ✓ |
+| 3 | Armatus (Disruption) | Dismantle Demolishers, 5 limbs (`EntratiLabDestroyDemolystLimbsChallenge`) | Silence the Murmur, 150 (`EntratiLabKillMurmurChallenge`) |
+| 4 | Persto (Survival) | Deadly Whispers (`EntratiLabDefeatDoppelgangerChallenge`) | Big Fish, 2 Voidrigs (`EntratiLabKillVoidRig[Easy]Challenge`) |
+| 5 | Effervo (Assassination) | Clean House (`EntratiLabLootCratesChallenge`) | Cull the Culverin, 42 (`EntratiLabRangedMechWeakpointVeryHardChallenge`) |
+
+So the feed can be partly right, which means there's no way to tell from the
+feed alone which Cavia bonuses are correct. Holdfasts and Hex were not
+compared this time (I remember them being fine).
+
 Next steps:
-1. Check whether it's still wrong: fetch the live feed and compare with the
-   in-game board (I can send screenshots).
-2. If it's still wrong, grey out the bonuses of affected hubs and mark them
-   "unconfirmed"; keep nodes, mission types and rewards as they are.
-3. Optionally report it to browse.wf with the table above.
+1. ~~Check whether it's still wrong~~ (done 2026-12-06: yes).
+2. Grey out the Cavia bonuses and mark them "unconfirmed"; keep nodes,
+   mission types and rewards as they are. Preview first.
+3. Optionally report it to browse.wf with the tables above.
 
 ## Testing
 
